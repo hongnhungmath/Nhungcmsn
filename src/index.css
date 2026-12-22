@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+:root {
+  --bg-charcoal: #140e0c;
+  --bg-espresso: #1a110e;
+  --wine-deep: #6b141d;
+  --wine-rich: #8f1d2c;
+  --wine-bright: #b82536;
+  --cream: #f5ede0;
+  --cream-muted: #e3d5bf;
+  --forest-midnight: #12211b;
+  --gold-antique: #d4af37;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-charcoal);
+    color: var(--cream);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-ornate {
+  font-family: "Cinzel Decorative", "Playfair Display", Georgia, serif;
+}
+
+/* Film grain texture overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.13;
+}
+
+/* Warm cinematic vignette */
+.film-vignette {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(32, 20, 14, 0) 36%,
+    rgba(18, 10, 8, 0.56) 76%,
+    rgba(10, 5, 4, 0.86) 100%
+  );
+}
+
+/* Translucent burgundy vinyl disc surface */
+.vinyl-disc {
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      rgba(255, 224, 210, 0.06) 0px,
+      rgba(255, 224, 210, 0.06) 1px,
+      rgba(12, 3, 5, 0.25) 2px,
+      rgba(12, 3, 5, 0.25) 4px
+    ),
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(176, 40, 56, 0.9) 0%,
+      rgba(116, 20, 32, 0.94) 36%,
+      rgba(68, 10, 18, 0.96) 72%,
+      rgba(42, 6, 12, 0.98) 100%
+    );
+  box-shadow:
+    inset 0 0 0 2px rgba(245, 237, 224, 0.14),
+    inset 0 0 40px rgba(220, 80, 96, 0.25),
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 52px rgba(143, 29, 44, 0.3);
+}
+
+/* Subtle glossy specular sheen on vinyl */
+.vinyl-sheen {
+  background: conic-gradient(
+    from 28deg,
+    transparent 0deg,
+    rgba(255, 238, 224, 0.17) 26deg,
+    transparent 52deg,
+    transparent 162deg,
+    rgba(255, 224, 216, 0.13) 186deg,
+    transparent 214deg,
+    transparent 360deg
+  );
+}
+
+/* Vintage cream textured cardstock */
+.vintage-cardstock {
+  background-color: #f4ebdc;
+  background-image:
+    radial-gradient(rgba(107, 20, 29, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(62, 42, 28, 0.04) 1px, transparent 0),
+    linear-gradient(155deg, rgba(255, 252, 245, 0.78) 0%, rgba(235, 220, 198, 0.58) 100%);
+  background-size: 26px 26px, 19px 19px, 100% 100%;
+  background-position: 0 0, 10px 13px, 0 0;
+  box-shadow:
+    0 34px 76px rgba(0, 0, 0, 0.64),
+    0 10px 24px rgba(0, 0, 0, 0.44),
+    inset 0 0 0 1px rgba(120, 84, 58, 0.2),
+    inset 0 0 58px rgba(154, 118, 82, 0.2);
+}
+
+/* Open edition booklet textured paper */
+.lyric-paper {
+  background-color: #efe4d2;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(220, 204, 180, 0.3) 0%,
+      rgba(247, 239, 226, 0.92) 44%,
+      rgba(130, 96, 70, 0.24) 50%,
+      rgba(247, 239, 226, 0.87) 56%,
+      rgba(218, 200, 175, 0.3) 100%
+    );
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(120, 88, 62, 0.18);
+}
+
+/* Translucent masking tape */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 217, 190, 0.62) 0%,
+    rgba(242, 232, 212, 0.8) 50%,
+    rgba(228, 212, 184, 0.62) 100%
+  );
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(1px);
+}
+
+/* Subtle vintage analog filter for uploaded photos */
+.film-photo-filter {
+  filter: sepia(0.15) contrast(1.06) brightness(0.95) saturate(0.92);
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: vinyl-spin 14s linear infinite;
+}
+
+.animate-vinyl-spin-fast {
+  animation: vinyl-spin 6.5s linear infinite;
+}
+
+.vinyl-paused {
+  animation-play-state: paused;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 48vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.5), 108vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -6vh;
+  border-radius: 9999px;
+  background: rgba(245, 237, 224, 0.82);
+  pointer-events: none;
+  will-change: transform;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Cozy warm golden embers / bokeh lights drifting gently upward */
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 6vh, 0) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--ember-opacity, 0.55);
+  }
+  60% {
+    transform: translate3d(var(--ember-drift, 20px), -38vh, 0) scale(1.08);
+    opacity: var(--ember-opacity, 0.5);
+  }
+  100% {
+    transform: translate3d(calc(var(--ember-drift, 20px) * -0.6), -84vh, 0) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.ember-bokeh {
+  position: absolute;
+  bottom: -4vh;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-name: ember-rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes hearth-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.045);
+  }
+}
+
+.animate-hearth {
+  animation: hearth-pulse 4.6s ease-in-out infinite;
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: scale(0.94, 1.07) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04, 0.95) rotate(-2.5deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: scale(0.97, 1.04) rotate(1.5deg);
+    opacity: 0.98;
+  }
+}
+
+.animate-flame {
+  transform-origin: 50% 90%;
+  animation: flame-flicker 1.15s ease-in-out infinite;
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.1);
+  }
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.45);
+  }
+  20% {
+    opacity: 0.65;
+  }
+  65% {
+    opacity: 0.32;
+    transform: translate3d(var(--smoke-x, -12px), -48px, 0) scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--smoke-x2, 16px), -92px, 0) scale(1.9);
+  }
+}
+
+.animate-smoke {
+  animation: smoke-rise 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.animate-gentle-sway {
+  transform-origin: 50% 92%;
+  animation: gentle-sway 5.8s ease-in-out infinite;
+}
+
+@keyframes branch-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.animate-branch-sway {
+  transform-origin: 12% 12%;
+  animation: branch-sway 7.4s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.1);
+  }
+}
+
+.animate-twinkle {
+  animation: star-twinkle 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .ember-bokeh,
+  .animate-hearth,
+  .animate-vinyl-spin,
+  .animate-vinyl-spin-fast,
+  .animate-flame,
+  .animate-glow-breathe,
+  .animate-gentle-sway,
+  .animate-branch-sway,
+  .animate-twinkle {
+    animation: none !important;
+  }
+}

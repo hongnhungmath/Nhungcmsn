@@ -1,0 +1,6 @@
+{
+  "name": "hoàng vũ — winter edition",
+  "description": "An interactive vintage vinyl birthday greeting web app for Hoàng Vũ featuring a rosie-inspired vinyl intro, interactive Korean vintage birthday cake, and Christmas scrapbook card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
